@@ -7,8 +7,9 @@
 
 nbpicture = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/lzy0699/javaScripts/main/videoCap.js,pattern=^http:\/\/tencent.nbpicture.xyz\/jx\?url=.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
 
+rrsp = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/lzy0699/javaScripts/main/videoCap.js,pattern=^http:\/\/49.233.180.127.*?\/rrsp.php\/\?url=.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
 
-bba = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/lzy0699/javaScripts/main/videoCap.js,pattern=^http:\/\/113.207.105.193\/bba\?url=.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
+bba = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/lzy0699/javaScripts/main/videoCap.js,pattern=^http:\/\/113.207.105.193.*?\/bba\?url=.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
 
 [MITM]
 hostname = %INSERT% api.iyf.tv,m10.iyf.tv,api.kubb.tv,m10.kubb.tv
@@ -44,7 +45,7 @@ function getLink(resp,url){
             break
           }
           }
-  }else if(url.indexOf("nbpicture")>-1){
+  }else if(url.indexOf("nbpicture")>-1||url.indexOf("49.233.180.127")>-1){
     if(resp.code==200){
         //console.warn(resp)
       link=resp.url
@@ -60,8 +61,10 @@ function getLink(resp,url){
 }
 
 //
-var resbody=JSON.parse($response.body);
+
 var url=$request.url;
+$notification.post("videoCap", "Start", url);
+var resbody=JSON.parse($response.body);
 var data=resbody;
 getLink(data,url)
 
