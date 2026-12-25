@@ -13,11 +13,12 @@ hostname = %INSERT% api.iyf.tv,m10.iyf.tv,api.kubb.tv,m10.kubb.tv
 
 function writeUrl(link){
   $persistentStore.write(link, "url");
-  $notification.post("爱壹帆", "", link);
+  $notification.post("videoCap", "", link);
 }
-function getLink(resp,flag){
+
+function getLink(resp,url){
   var link,list,video,i
-  if(flag){
+  if(url.indexOf("api.kubb")>-1||url.indexOf("api.iyf")>-1){
     list=resp.data.list
         //console.warn(resp)
         for(i=0;i<list.length;i++){
@@ -28,7 +29,7 @@ function getLink(resp,flag){
             break
           }
           }
-  }else{
+  }else if(url.indexOf("m10.kubb")>-1||url.indexOf("m10.iyf")>-1){
     list=resp.data.info[0].flvPathList
         //console.warn(resp)
         for(i=0;i<list.length;i++){
@@ -46,6 +47,6 @@ function getLink(resp,flag){
 var resbody=JSON.parse($response.body);
 var url=$request.url;
 var data=resbody;
-getLink(data,url.indexOf("api.")>-1)
+getLink(data,url)
 
 $done({});
