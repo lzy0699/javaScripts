@@ -3,7 +3,7 @@
 #!desc=视频url抓取
 
 [Script]
-爱壹帆 = type=http-response,engine=jsc,script-path=爱壹帆.js,pattern=https:\/\/(m10|api).(kubb|iyf).tv\/(v3|api)\/(Video|video)\/(play|getPlayInfo|getplaydata)\?.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
+爱壹帆 = type=http-response,engine=jsc,script-path=https://raw.githubusercontent.com/lzy0699/javaScripts/main/videoCap.js,pattern=https:\/\/(m10|api).(kubb|iyf).tv\/(v3|api)\/(Video|video)\/(play|getPlayInfo|getplaydata)\?.*,max-size=131072,requires-body=true,timeout=10,script-update-interval=0,enable=true
 
 
 [MITM]
